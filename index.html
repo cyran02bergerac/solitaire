@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Solitaire &amp; Spider Solitaire — Windows XP</title>
+<style>
+  :root {
+    --card-w: 78px;
+    --card-h: 108px;
+    --win-border: #0054e3;
+    --title-bg: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #005bff 95%, #003dd7 100%);
+    --title-color: #ffffff;
+    --bar-bg: #ece9d8;
+    --bar-border: #aca899;
+    --bar-text: #000000;
+    --btn-bg: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d8d3be 100%);
+    --btn-border: #7f9db9;
+    --btn-hover: linear-gradient(180deg, #fffdf5 0%, #f7e6b7 100%);
+    --btn-active-bg: linear-gradient(180deg, #316ac5 0%, #1f50a3 100%);
+    --btn-active-color: #ffffff;
+    --table-bg: radial-gradient(ellipse at center, #009200 0%, #007800 70%, #006400 100%);
+    --card-bg: #ffffff;
+    --card-border: #111111;
+    --card-red: #d40000;
+    --card-black: #111111;
+    --court-bg: linear-gradient(180deg, #fffdf0 0%, #f5eed0 100%);
+    --xp-bar-fill: linear-gradient(90deg, #2ecc71, #27ae60);
+    --font-ui: "Tahoma", "Segoe UI", Arial, sans-serif;
+  }
+
+  /* ===== THÈMES D'INTERFACE (CADEAUX TOUS LES 10 NIVEAUX) ===== */
+
+  /* Niv. 10 : Windows 95 / 98 Rétro */
+  body[data-theme="win98"] {
+    --win-border: #808080;
+    --title-bg: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+    --title-color: #ffffff;
+    --bar-bg: #c0c0c0;
+    --bar-border: #808080;
+    --bar-text: #000000;
+    --btn-bg: #c0c0c0;
+    --btn-border: #404040;
+    --btn-hover: #d4d4d4;
+    --btn-active-bg: #000080;
+    --btn-active-color: #ffffff;
+    --table-bg: #008080;
+    --font-ui: "MS Sans Serif", "Tahoma", monospace;
+  }
+  body[data-theme="win98"] .xp-btn,
+  body[data-theme="win98"] .xp-select {
+    border-radius: 0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+  }
+  body[data-theme="win98"] .xp-win-btn {
+    border-radius: 0;
+    background: #c0c0c0;
+    color: #000;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+  }
+
+  /* Niv. 20 : Windows XP Zune / Royale Noir */
+  body[data-theme="xp-zune"] {
+    --win-border: #1e1e1e;
+    --title-bg: linear-gradient(180deg, #4b4b4b 0%, #232323 48%, #141414 52%, #292929 100%);
+    --title-color: #f3f3f3;
+    --bar-bg: #2b2b2b;
+    --bar-border: #111111;
+    --bar-text: #eaeaea;
+    --btn-bg: linear-gradient(180deg, #4a4a4a 0%, #2f2f2f 100%);
+    --btn-border: #555555;
+    --btn-hover: linear-gradient(180deg, #e86f1c 0%, #c6530a 100%);
+    --btn-active-bg: linear-gradient(180deg, #f37b21 0%, #c6530a 100%);
+    --btn-active-color: #ffffff;
+    --table-bg: radial-gradient(ellipse at center, #123c69 0%, #0b2545 75%, #071930 100%);
+    --xp-bar-fill: linear-gradient(90deg, #f37b21, #ffb347);
+  }
+  body[data-theme="xp-zune"] .xp-btn,
+  body[data-theme="xp-zune"] .xp-select { color: #ffffff; }
+  body[data-theme="xp-zune"] .xp-select option { background: #2b2b2b; color: #fff; }
+  body[data-theme="xp-zune"] .xp-label { color: #dddddd; }
+
+  /* Niv. 30 : Windows 7 Aero Glass */
+  body[data-theme="win7-aero"] {
+    --win-border: #3d7bad;
+    --title-bg: linear-gradient(180deg, rgba(160,210,255,0.95) 0%, rgba(80,150,215,0.92) 48%, rgba(45,115,185,0.95) 52%, rgba(95,175,235,0.95) 100%);
+    --title-color: #ffffff;
+    --bar-bg: linear-gradient(180deg, #f5f9fe 0%, #dce9f7 100%);
+    --bar-border: #9db8d2;
+    --bar-text: #102a43;
+    --btn-bg: linear-gradient(180deg, #ffffff 0%, #e4effa 50%, #cde1f5 52%, #e6f2fc 100%);
+    --btn-border: #6f9bc4;
+    --btn-hover: linear-gradient(180deg, #ffffff 0%, #d4ecff 50%, #a9d8ff 100%);
+    --btn-active-bg: linear-gradient(180deg, #4fa3e3 0%, #1c6fb5 100%);
+    --btn-active-color: #ffffff;
+    --table-bg: radial-gradient(ellipse at center, #0d9468 0%, #07694b 70%, #044733 100%);
+    --xp-bar-fill: linear-gradient(90deg, #38bdf8, #0284c7);
+  }
+
+  /* Niv. 40 : Casino Vegas Luxe */
+  body[data-theme="casino-vegas"] {
+    --win-border: #b8860b;
+    --title-bg: linear-gradient(180deg, #6b0f1a 0%, #3d060d 60%, #240307 100%);
+    --title-color: #ffd700;
+    --bar-bg: #2a0a0e;
+    --bar-border: #b8860b;
+    --bar-text: #f6e2b3;
+    --btn-bg: linear-gradient(180deg, #52141c 0%, #330b10 100%);
+    --btn-border: #c99b2e;
+    --btn-hover: linear-gradient(180deg, #82202d 0%, #52141c 100%);
+    --btn-active-bg: linear-gradient(180deg, #e5b842 0%, #b8860b 100%);
+    --btn-active-color: #1f0508;
+    --table-bg: radial-gradient(ellipse at center, #7c1322 0%, #4d0a14 70%, #2c050b 100%);
+    --card-bg: #fffdf5;
+    --card-border: #8a6d1c;
+    --xp-bar-fill: linear-gradient(90deg, #ffd700, #f59e0b);
+  }
+  body[data-theme="casino-vegas"] .xp-btn,
+  body[data-theme="casino-vegas"] .xp-select { color: #f6e2b3; }
+  body[data-theme="casino-vegas"] .xp-select option { background: #2a0a0e; color: #f6e2b3; }
+  body[data-theme="casino-vegas"] .xp-label { color: #f6e2b3; }
+
+  /* Niv. 50 : Néon Dark */
+  body[data-theme="neon-dark"] {
+    --win-border: #a855f7;
+    --title-bg: linear-gradient(90deg, #1e1b4b 0%, #4c1d95 50%, #831843 100%);
+    --title-color: #f0abfc;
+    --bar-bg: #111827;
+    --bar-border: #4c1d95;
+    --bar-text: #e2e8f0;
+    --btn-bg: #1f2937;
+    --btn-border: #6366f1;
+    --btn-hover: #312e81;
+    --btn-active-bg: linear-gradient(90deg, #a855f7, #ec4899);
+    --btn-active-color: #ffffff;
+    --table-bg: radial-gradient(ellipse at center, #1e1b4b 0%, #0f172a 70%, #020617 100%);
+    --card-bg: #1e293b;
+    --card-border: #38bdf8;
+    --card-red: #fb7185;
+    --card-black: #e2e8f0;
+    --court-bg: linear-gradient(180deg, #312e81 0%, #1e1b4b 100%);
+    --xp-bar-fill: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+  }
+  body[data-theme="neon-dark"] .xp-btn,
+  body[data-theme="neon-dark"] .xp-select { color: #f1f5f9; }
+  body[data-theme="neon-dark"] .xp-select option { background: #111827; color: #f1f5f9; }
+  body[data-theme="neon-dark"] .xp-label { color: #cbd5e1; }
+  body[data-theme="neon-dark"] .card:not(.face-down) {
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    background: #000;
+  }
+
+  /* Fenêtre principale */
+  .xp-window {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    border: 3px solid var(--win-border);
+    background: var(--bar-bg);
+    touch-action: manipulation;
+  }
+
+  /* Barre de titre */
+  .xp-titlebar {
+    height: 28px;
+    background: var(--title-bg);
+    color: var(--title-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 0 8px;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.65);
+    flex-shrink: 0;
+  }
+
+  .xp-title-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .xp-icon {
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 2px;
+    color: #c00;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+    text-shadow: none;
+    font-weight: bold;
+  }
+
+  .xp-win-btns {
+    display: flex;
+    gap: 2px;
+  }
+
+  .xp-win-btn {
+    width: 21px;
+    height: 21px;
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #4b91ff 0%, #1c5de7 100%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+    cursor: default;
+  }
+
+  .xp-win-btn.close {
+    background: linear-gradient(180deg, #f07d65 0%, #d73517 100%);
+  }
+
+  /* Barre de menu */
+  .xp-menubar {
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--bar-border);
+    padding: 3px 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .xp-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .xp-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--bar-border);
+    margin: 0 2px;
+    opacity: 0.7;
+  }
+
+  .xp-btn, .xp-select {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    border-radius: 3px;
+    padding: 3px 8px;
+    color: var(--bar-text);
+    cursor: pointer;
+    height: 23px;
+  }
+
+  .xp-btn:hover {
+    background: var(--btn-hover);
+  }
+
+  .xp-btn:active {
+    transform: translateY(1px);
+  }
+
+  .xp-btn.active {
+    background: var(--btn-active-bg);
+    color: var(--btn-active-color);
+    font-weight: bold;
+  }
+
+  .xp-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+  }
+
+  .xp-label {
+    font-size: 11px;
+    color: var(--bar-text);
+  }
+
+  /* Tapis de jeu */
+  .table-wrap {
+    flex: 1;
+    position: relative;
+    background: var(--table-bg);
+    overflow: auto;
+    padding: 14px 16px;
+  }
+
+  .board {
+    position: relative;
+    margin: 0 auto;
+    min-height: 100%;
+  }
+
+  .board.klondike { max-width: 720px; }
+  .board.spider { max-width: 980px; }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .stock-waste {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .foundations {
+    display: flex;
+    gap: 12px;
+  }
+
+  .tableau {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 150px;
+  }
+
+  .spider-bottom {
+    position: fixed;
+    left: 18px;
+    right: 18px;
+    bottom: 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .spider-completed {
+    display: flex;
+    align-items: flex-end;
+    height: var(--card-h);
+    position: relative;
+    min-width: 240px;
+    pointer-events: auto;
+  }
+
+  .spider-stock-area {
+    display: flex;
+    align-items: flex-end;
+    height: var(--card-h);
+    position: relative;
+    pointer-events: auto;
+  }
+
+  /* Emplacements */
+  .slot {
+    width: var(--card-w);
+    height: var(--card-h);
+    border: 2px solid rgba(0, 0, 0, 0.35);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.14);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .slot.stock-slot {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slot.stock-slot::after {
+    content: "O";
+    font-size: 38px;
+    font-weight: bold;
+    color: rgba(120, 255, 140, 0.72);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+  }
+
+  .slot.foundation-slot::after {
+    content: attr(data-suit);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: rgba(255, 255, 255, 0.22);
+  }
+
+  .pile {
+    width: var(--card-w);
+    min-height: var(--card-h);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .pile-empty-box {
+    width: var(--card-w);
+    height: var(--card-h);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.12);
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Cartes */
+  .card {
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: 5px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.38);
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .card.red { color: var(--card-red); }
+  .card.black { color: var(--card-black); }
+
+  /* ===== DOS DE CARTES (CADEAUX TOUS LES 5 NIVEAUX) ===== */
+  .card.face-down {
+    cursor: default;
+    box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(0,0,0,0.45), 1px 1px 2px rgba(0, 0, 0, 0.4);
+  }
+  .card.face-down.clickable { cursor: pointer; }
+
+  /* Niv. 1 : Quadrillé Bleu XP */
+  body[data-back="blue-grid"] .card.face-down {
+    background-color: #1849a9;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 7px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 7px);
+  }
+
+  /* Niv. 5 : Rouge Royal */
+  body[data-back="royal-red"] .card.face-down {
+    background-color: #9e1b24;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(255,215,0,0.35) 2px, transparent 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 4px, transparent 4px 10px);
+    background-size: 14px 14px, auto;
+  }
+
+  /* Niv. 15 : Émeraude Classique */
+  body[data-back="emerald"] .card.face-down {
+    background-color: #0e6245;
+    background-image:
+      repeating-linear-gradient(60deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 8px),
+      repeating-linear-gradient(-60deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 8px);
+  }
+
+  /* Niv. 25 : Or Impérial */
+  body[data-back="imperial-gold"] .card.face-down {
+    background-color: #3a2307;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,215,0,0.38) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(-45deg, rgba(255,215,0,0.38) 0 2px, transparent 2px 9px);
+    box-shadow: inset 0 0 0 3px #ffd700, inset 0 0 0 5px #3a2307, 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* Niv. 35 : Galaxie Violette */
+  body[data-back="galaxy"] .card.face-down {
+    background: radial-gradient(circle at 30% 30%, #a855f7 0%, #3b0764 55%, #0f0728 100%);
+    box-shadow: inset 0 0 0 3px #e9d5ff, 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* Niv. 45 : Cyber Néon */
+  body[data-back="cyber-neon"] .card.face-down {
+    background-color: #090d16;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(236,72,153,0.35) 1px, transparent 1px);
+    background-size: 10px 10px;
+    box-shadow: inset 0 0 0 2px #38bdf8, 0 0 6px rgba(56,189,248,0.45);
+  }
+
+  .card-corner {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+  }
+  .card-corner.tl { top: 4px; left: 5px; }
+  .card-corner.br { bottom: 4px; right: 5px; transform: rotate(180deg); }
+  .card-corner .suit-sm { font-size: 12px; margin-top: 1px; }
+
+  .card-center {
+    position: absolute;
+    inset: 22px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .card.court .card-center {
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 3px;
+    background: var(--court-bg);
+    font-size: 26px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .card.court .court-label { font-size: 16px; font-weight: bold; }
+
+  .card.selected {
+    outline: 3px solid #ffe600;
+    box-shadow: 0 0 10px rgba(255, 230, 0, 0.85);
+  }
+
+  .hint-glow {
+    outline: 3px solid #00ffff !important;
+    box-shadow: 0 0 14px #00ffff !important;
+    animation: hintPulse 0.45s ease-in-out infinite alternate;
+  }
+
+  @keyframes hintPulse {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.18); }
+  }
+
+  /* Calque drag & drop */
+  .drag-layer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .drag-layer .card { box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.45); }
+
+  /* Barre d'état */
+  .xp-statusbar {
+    height: 26px;
+    background: var(--bar-bg);
+    border-top: 1px solid var(--bar-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    font-size: 11px;
+    color: var(--bar-text);
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .status-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .status-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .status-pane {
+    border-left: 1px solid var(--bar-border);
+    padding-left: 8px;
+  }
+
+  .status-msg {
+    color: #c81e1e;
+    font-weight: bold;
+  }
+  body[data-theme="xp-zune"] .status-msg,
+  body[data-theme="casino-vegas"] .status-msg,
+  body[data-theme="neon-dark"] .status-msg {
+    color: #fbbf24;
+  }
+
+  /* Jauge de niveau dans la barre d'état */
+  .level-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 1px 6px;
+    border: 1px solid var(--bar-border);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.22);
+  }
+  .level-pill:hover { filter: brightness(1.08); }
+
+  .xp-bar-track {
+    width: 68px;
+    height: 8px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .xp-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--xp-bar-fill);
+    transition: width 0.35s ease;
+  }
+
+  /* Canvas victoire (Cartes + Feu d'artifice XP) */
+  #victoryCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: none;
+    cursor: pointer;
+  }
+
+  /* Boîtes de dialogue style XP */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 6000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .xp-dialog {
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    border: 3px solid var(--win-border);
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+  }
+
+  .xp-dialog-head {
+    background: var(--title-bg);
+    color: var(--title-color);
+    font-weight: bold;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .xp-dialog-body {
+    padding: 14px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .victory-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5001;
+    min-width: 300px;
+    max-width: 380px;
+    display: none;
+  }
+  .victory-banner .xp-dialog-body { text-align: center; }
+  .victory-banner p { margin: 6px 0; }
+  .victory-banner .vb-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Grille de thèmes & dos de cartes */
+  .reward-section-title {
+    font-weight: bold;
+    margin: 12px 0 6px;
+    border-bottom: 1px solid var(--bar-border);
+    padding-bottom: 3px;
+  }
+
+  .reward-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 8px;
+  }
+
+  .reward-card {
+    border: 2px solid var(--bar-border);
+    border-radius: 5px;
+    padding: 8px;
+    background: rgba(255,255,255,0.12);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .reward-card:hover:not(.locked) {
+    border-color: var(--win-border);
+  }
+  .reward-card.selected {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 1px #22c55e;
+  }
+  .reward-card.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .reward-swatch {
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.35);
+  }
+
+  .reward-name { font-weight: bold; font-size: 11px; }
+  .reward-meta { font-size: 10px; opacity: 0.85; }
+
+  .profile-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--bar-border);
+    border-radius: 4px;
+    background: rgba(0,0,0,0.06);
+  }
+
+  /* Toast niveau +XP */
+  .xp-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 36px;
+    z-index: 4500;
+    background: #111827;
+    color: #fde047;
+    border: 2px solid #eab308;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-weight: bold;
+    font-size: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+  }
+  .xp-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    :root { --card-w: 62px; --card-h: 88px; }
+    .card-corner { font-size: 12px; }
+    .card-center { font-size: 26px; inset: 18px 8px; }
+  }
+
+  /* ===== MODE MOBILE (automatique <= 700px ou via bouton 📱 Mobile) ===== */
+  body.mobile-mode {
+    --mobile-w: min(100vw, 430px);
+    display: flex;
+    justify-content: center;
+    background: #0b1120;
+  }
+
+  body.mobile-mode .xp-window {
+    width: var(--mobile-w);
+    max-width: 100vw;
+    border-width: 2px;
+  }
+
+  body.mobile-mode[data-mode="klondike"] {
+    --card-w: calc((var(--mobile-w) - 34px) / 7);
+    --card-h: calc(var(--card-w) * 1.42);
+  }
+
+  body.mobile-mode[data-mode="spider"] {
+    --card-w: calc((var(--mobile-w) - 32px) / 10);
+    --card-h: calc(var(--card-w) * 1.48);
+  }
+
+  body.mobile-mode .xp-titlebar {
+    height: 26px;
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  body.mobile-mode .xp-win-btns { display: none; }
+
+  body.mobile-mode .xp-menubar {
+    padding: 4px 5px;
+    gap: 4px;
+    justify-content: space-between;
+  }
+  body.mobile-mode .xp-sep,
+  body.mobile-mode .xp-label { display: none; }
+  body.mobile-mode .xp-btn,
+  body.mobile-mode .xp-select {
+    font-size: 11px;
+    padding: 2px 6px;
+    height: 26px;
+  }
+
+  body.mobile-mode .table-wrap {
+    padding: 8px 5px;
+    overflow-x: hidden;
+  }
+  body.mobile-mode .board.klondike,
+  body.mobile-mode .board.spider {
+    max-width: 100%;
+  }
+
+  body.mobile-mode .top-row {
+    margin-bottom: 10px;
+  }
+  body.mobile-mode .stock-waste { gap: 5px; }
+  body.mobile-mode .foundations { gap: 4px; }
+  body.mobile-mode .tableau {
+    gap: 3px;
+    padding-bottom: 110px;
+  }
+  body.mobile-mode[data-mode="spider"] .tableau {
+    gap: 2px;
+  }
+
+  /* Cartes lisibles sur petit écran : rang + couleur sur une seule ligne en haut */
+  body.mobile-mode .card {
+    border-radius: 4px;
+  }
+  body.mobile-mode .card-corner.tl {
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: -0.6px;
+  }
+  body.mobile-mode[data-mode="spider"] .card-corner.tl {
+    font-size: 10px;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+  }
+  body.mobile-mode .card-corner .suit-sm {
+    font-size: 10px;
+    margin-top: 0;
+  }
+  body.mobile-mode .card-corner.br { display: none; }
+  body.mobile-mode .card-center {
+    inset: 16px 2px 4px 2px;
+    font-size: 18px;
+  }
+  body.mobile-mode[data-mode="spider"] .card-center {
+    inset: 14px 1px 2px 1px;
+    font-size: 14px;
+  }
+  body.mobile-mode .card.court .court-label { font-size: 11px; }
+
+  body.mobile-mode .slot.stock-slot::after { font-size: 24px; }
+  body.mobile-mode .slot.foundation-slot::after { font-size: 20px; }
+
+  /* Zone basse Spider adaptée au mobile */
+  body.mobile-mode .spider-bottom {
+    position: sticky;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    padding: 0 4px;
+    margin-top: 8px;
+  }
+  body.mobile-mode .spider-completed {
+    min-width: 120px;
+  }
+
+  /* Barre d'état compacte + safe area */
+  body.mobile-mode .xp-statusbar {
+    height: auto;
+    min-height: 28px;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) 6px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  body.mobile-mode #statusHelp,
+  body.mobile-mode #xpText,
+  body.mobile-mode .moves-pane { display: none; }
+  body.mobile-mode .xp-bar-track { width: 42px; }
+  body.mobile-mode .status-right { gap: 6px; }
+  body.mobile-mode .status-pane { padding-left: 6px; }
+
+  @media (max-width: 700px) {
+    body.mobile-mode {
+      --mobile-w: 100vw;
+    }
+    body.mobile-mode .xp-window {
+      border-width: 0;
+    }
+  }
+</style>
+</head>
+<body data-theme="xp-luna" data-back="blue-grid">
+
+<div class="xp-window">
+  <!-- Barre de titre -->
+  <div class="xp-titlebar">
+    <div class="xp-title-left">
+      <div class="xp-icon" id="titleIcon">♥</div>
+      <span id="windowTitle">Solitaire</span>
+    </div>
+    <div class="xp-win-btns">
+      <div class="xp-win-btn">_</div>
+      <div class="xp-win-btn">□</div>
+      <div class="xp-win-btn close">✕</div>
+    </div>
+  </div>
+
+  <!-- Barre de menu & contrôles -->
+  <div class="xp-menubar">
+    <div class="xp-group">
+      <button class="xp-btn active" id="btnModeKlondike">Solitaire</button>
+      <button class="xp-btn" id="btnModeSpider">Spider Solitaire</button>
+    </div>
+
+    <div class="xp-sep"></div>
+
+    <div class="xp-group">
+      <button class="xp-btn" id="btnNew">Nouvelle partie</button>
+      <button class="xp-btn" id="btnUndo" disabled>Annuler (Ctrl+Z)</button>
+      <button class="xp-btn" id="btnHint">Indice (H)</button>
+      <button class="xp-btn" id="btnAutoFinish" style="display:none;">Terminer auto</button>
+    </div>
+
+    <div class="xp-sep"></div>
+
+    <!-- Option Solitaire -->
+    <div class="xp-group" id="optKlondike">
+      <span class="xp-label">Pioche :</span>
+      <select class="xp-select" id="selectDraw">
+        <option value="1">Tirer 1 carte</option>
+        <option value="3">Tirer 3 cartes</option>
+      </select>
+    </div>
+
+    <!-- Option Spider -->
+    <div class="xp-group" id="optSpider" style="display:none;">
+      <span class="xp-label">Difficulté :</span>
+      <select class="xp-select" id="selectSuits">
+        <option value="1">1 couleur (Débutant)</option>
+        <option value="2">2 couleurs (Intermédiaire)</option>
+        <option value="4">4 couleurs (Avancé)</option>
+      </select>
+    </div>
+
+    <div class="xp-sep"></div>
+
+    <div class="xp-group">
+      <button class="xp-btn" id="btnRewards">🎁 Thèmes &amp; Niveaux</button>
+      <button class="xp-btn" id="btnMobileToggle" title="Basculer l'affichage mobile">📱 Mobile</button>
+    </div>
+  </div>
+
+  <!-- Tapis de jeu -->
+  <div class="table-wrap" id="tableWrap">
+    <div class="board klondike" id="board"></div>
+  </div>
+
+  <!-- Barre d'état -->
+  <div class="xp-statusbar">
+    <div class="status-left">
+      <div class="level-pill" id="levelPill" title="Cliquer pour voir les niveaux et cadeaux">
+        <strong id="levelVal">Niv. 1</strong>
+        <div class="xp-bar-track"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+        <span id="xpText">0/100 XP</span>
+      </div>
+      <span id="statusHelp">Double-clic pour envoyer vers les piles de couleur.</span>
+      <span class="status-msg" id="statusMsg"></span>
+    </div>
+    <div class="status-right">
+      <span id="statusExtra"></span>
+      <span class="status-pane">Score : <strong id="scoreVal">0</strong></span>
+      <span class="status-pane moves-pane">Coups : <strong id="movesVal">0</strong></span>
+      <span class="status-pane">Temps : <strong id="timeVal">00:00</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- Calque drag & drop -->
+<div class="drag-layer" id="dragLayer"></div>
+
+<!-- Toast XP -->
+<div class="xp-toast" id="xpToast"></div>
+
+<!-- Animation victoire (Cartes + Feu d'artifice XP) -->
+<canvas id="victoryCanvas"></canvas>
+<div class="xp-dialog victory-banner" id="victoryBanner">
+  <div class="xp-dialog-head">
+    <span>🎉 Partie gagnée !</span>
+  </div>
+  <div class="xp-dialog-body">
+    <p><strong id="victoryTitle">Félicitations !</strong></p>
+    <p id="victoryStats"></p>
+    <p id="victoryXp" style="color:#15803d; font-weight:bold;"></p>
+    <div class="vb-actions">
+      <button class="xp-btn" id="btnVictoryNew">Rejouer</button>
+      <button class="xp-btn" id="btnVictoryClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre Thèmes & Progression -->
+<div class="modal-backdrop" id="rewardsModal">
+  <div class="xp-dialog">
+    <div class="xp-dialog-head">
+      <span>🎁 Progression, Thèmes &amp; Cadeaux</span>
+      <button class="xp-btn" id="btnCloseRewards" style="height:20px;padding:0 6px;">✕</button>
+    </div>
+    <div class="xp-dialog-body">
+      <div class="profile-summary">
+        <div>
+          <strong id="modalLevelTitle" style="font-size:14px;">Niveau 1</strong>
+          <div id="modalXpSub" style="font-size:11px;opacity:0.85;">0 / 100 XP</div>
+        </div>
+        <div style="text-align:right;font-size:11px;">
+          <div>Victoires Solitaire : <strong id="statKlondike">0</strong></div>
+          <div>Victoires Spider : <strong id="statSpider">0</strong></div>
+        </div>
+      </div>
+
+      <div class="reward-section-title">Interfaces (1 cadeau tous les 10 niveaux)</div>
+      <div class="reward-grid" id="themeGrid"></div>
+
+      <div class="reward-section-title">Dos de cartes (1 cadeau tous les 5 niveaux)</div>
+      <div class="reward-grid" id="backGrid"></div>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:10px;opacity:0.8;">Sauvegarde automatique dans votre navigateur.</span>
+        <button class="xp-btn" id="btnResetProgress">Réinitialiser le profil</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Cadeau débloqué -->
+<div class="modal-backdrop" id="giftModal">
+  <div class="xp-dialog" style="max-width:340px;">
+    <div class="xp-dialog-head">
+      <span>🎁 Nouveau cadeau débloqué !</span>
+    </div>
+    <div class="xp-dialog-body" style="text-align:center;">
+      <div style="font-size:36px;margin:4px 0;">🎁</div>
+      <p><strong id="giftTitle">Palier atteint !</strong></p>
+      <p id="giftDesc"></p>
+      <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;">
+        <button class="xp-btn active" id="btnApplyGift">Appliquer maintenant</button>
+        <button class="xp-btn" id="btnCloseGift">Plus tard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SUITS = ['♠', '♥', '♦', '♣'];
+  const RANKS = [null, 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const isRed = (suit) => suit === '♥' || suit === '♦';
+
+  const PROFILE_KEY = 'xp_solitaire_profile_v1';
+  const SESSION_KEY = 'xp_solitaire_session_v1';
+
+  // Cadeaux tous les 10 niveaux : Interfaces
+  const THEMES = [
+    { id: 'xp-luna',      name: 'Windows XP Luna',  unlockLevel: 1,  swatch: 'linear-gradient(90deg,#0058e6,#007f00)' },
+    { id: 'win98',        name: 'Windows 98 Rétro', unlockLevel: 10, swatch: 'linear-gradient(90deg,#000080,#008080)' },
+    { id: 'xp-zune',      name: 'XP Royale Noir',   unlockLevel: 20, swatch: 'linear-gradient(90deg,#232323,#e86f1c,#0b2545)' },
+    { id: 'win7-aero',    name: 'Windows 7 Aero',   unlockLevel: 30, swatch: 'linear-gradient(90deg,#64b5f6,#07694b)' },
+    { id: 'casino-vegas', name: 'Casino Vegas',     unlockLevel: 40, swatch: 'linear-gradient(90deg,#6b0f1a,#ffd700)' },
+    { id: 'neon-dark',    name: 'Néon Dark',        unlockLevel: 50, swatch: 'linear-gradient(90deg,#4c1d95,#ec4899,#0f172a)' }
+  ];
+
+  // Cadeaux intermédiaires tous les 5 niveaux : Dos de cartes
+  const CARD_BACKS = [
+    { id: 'blue-grid',     name: 'Quadrillé Bleu XP', unlockLevel: 1,  swatch: '#1849a9' },
+    { id: 'royal-red',     name: 'Rouge Royal',       unlockLevel: 5,  swatch: '#9e1b24' },
+    { id: 'emerald',       name: 'Émeraude',          unlockLevel: 15, swatch: '#0e6245' },
+    { id: 'imperial-gold', name: 'Or Impérial',       unlockLevel: 25, swatch: 'linear-gradient(45deg,#3a2307,#ffd700)' },
+    { id: 'galaxy',        name: 'Galaxie Violette',  unlockLevel: 35, swatch: 'linear-gradient(45deg,#0f0728,#a855f7)' },
+    { id: 'cyber-neon',    name: 'Cyber Néon',        unlockLevel: 45, swatch: 'linear-gradient(45deg,#090d16,#38bdf8,#ec4899)' }
+  ];
+
+  // DOM
+  const boardEl = document.getElementById('board');
+  const dragLayer = document.getElementById('dragLayer');
+  const windowTitle = document.getElementById('windowTitle');
+  const titleIcon = document.getElementById('titleIcon');
+  const btnModeKlondike = document.getElementById('btnModeKlondike');
+  const btnModeSpider = document.getElementById('btnModeSpider');
+  const btnNew = document.getElementById('btnNew');
+  const btnUndo = document.getElementById('btnUndo');
+  const btnHint = document.getElementById('btnHint');
+  const btnAutoFinish = document.getElementById('btnAutoFinish');
+  const btnRewards = document.getElementById('btnRewards');
+  const btnMobileToggle = document.getElementById('btnMobileToggle');
+  const optKlondike = document.getElementById('optKlondike');
+  const optSpider = document.getElementById('optSpider');
+  const selectDraw = document.getElementById('selectDraw');
+  const selectSuits = document.getElementById('selectSuits');
+  const statusHelp = document.getElementById('statusHelp');
+  const statusMsg = document.getElementById('statusMsg');
+  const statusExtra = document.getElementById('statusExtra');
+  const scoreVal = document.getElementById('scoreVal');
+  const movesVal = document.getElementById('movesVal');
+  const timeVal = document.getElementById('timeVal');
+  const levelPill = document.getElementById('levelPill');
+  const levelVal = document.getElementById('levelVal');
+  const xpBarFill = document.getElementById('xpBarFill');
+  const xpText = document.getElementById('xpText');
+  const xpToast = document.getElementById('xpToast');
+  const victoryCanvas = document.getElementById('victoryCanvas');
+  const victoryBanner = document.getElementById('victoryBanner');
+  const victoryTitle = document.getElementById('victoryTitle');
+  const victoryStats = document.getElementById('victoryStats');
+  const victoryXp = document.getElementById('victoryXp');
+  const rewardsModal = document.getElementById('rewardsModal');
+  const giftModal = document.getElementById('giftModal');
+  const giftTitle = document.getElementById('giftTitle');
+  const giftDesc = document.getElementById('giftDesc');
+  const btnApplyGift = document.getElementById('btnApplyGift');
+
+  // Profil persistant
+  function defaultProfile() {
+    return {
+      level: 1,
+      xp: 0,
+      klondikeWins: 0,
+      spiderWins: 0,
+      theme: 'xp-luna',
+      cardBack: 'blue-grid'
+    };
+  }
+
+  let profile = loadProfile();
+
+  function loadProfile() {
+    try {
+      const raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return defaultProfile();
+      return { ...defaultProfile(), ...JSON.parse(raw) };
+    } catch {
+      return defaultProfile();
+    }
+  }
+
+  function saveProfile() {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {}
+  }
+
+  function xpNeeded(lvl) {
+    return 100 + (lvl - 1) * 20;
+  }
+
+  let toastTimer = null;
+  function showToast(text) {
+    xpToast.textContent = text;
+    xpToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => xpToast.classList.remove('show'), 2200);
+  }
+
+  let pendingGift = null;
+  function checkGiftUnlock(oldLevel, newLevel) {
+    let unlocked = null;
+    for (let l = oldLevel + 1; l <= newLevel; l++) {
+      const t = THEMES.find(x => x.unlockLevel === l);
+      if (t) unlocked = { type: 'theme', item: t };
+      const b = CARD_BACKS.find(x => x.unlockLevel === l);
+      if (b) unlocked = { type: 'back', item: b };
+    }
+    if (unlocked) {
+      pendingGift = unlocked;
+      giftTitle.textContent = `Niveau ${unlocked.item.unlockLevel} atteint !`;
+      giftDesc.textContent = unlocked.type === 'theme'
+        ? `Nouvelle interface débloquée : « ${unlocked.item.name} » !`
+        : `Nouveau dos de carte débloqué : « ${unlocked.item.name} » !`;
+      giftModal.classList.add('open');
+    }
+  }
+
+  function addXp(amount, reason = '') {
+    if (amount <= 0) return;
+    const oldLevel = profile.level;
+    profile.xp += amount;
+    while (profile.xp >= xpNeeded(profile.level)) {
+      profile.xp -= xpNeeded(profile.level);
+      profile.level++;
+    }
+    saveProfile();
+    updateProfileUI();
+
+    if (profile.level > oldLevel) {
+      showToast(`⭐ Niveau ${profile.level} atteint ! (+${amount} XP)`);
+      checkGiftUnlock(oldLevel, profile.level);
+    } else if (reason) {
+      showToast(`+${amount} XP (${reason})`);
+    }
+  }
+
+  function applyCosmetics() {
+    document.body.dataset.theme = profile.theme;
+    document.body.dataset.back = profile.cardBack;
+  }
+
+  function updateProfileUI() {
+    const need = xpNeeded(profile.level);
+    const pct = Math.min(100, Math.round((profile.xp / need) * 100));
+    levelVal.textContent = `Niv. ${profile.level}`;
+    xpBarFill.style.width = `${pct}%`;
+    xpText.textContent = `${profile.xp}/${need} XP`;
+  }
+
+  function renderRewardsModal() {
+    const need = xpNeeded(profile.level);
+    document.getElementById('modalLevelTitle').textContent = `Niveau ${profile.level}`;
+    document.getElementById('modalXpSub').textContent = `${profile.xp} / ${need} XP pour le niveau ${profile.level + 1}`;
+    document.getElementById('statKlondike').textContent = profile.klondikeWins;
+    document.getElementById('statSpider').textContent = profile.spiderWins;
+
+    const themeGrid = document.getElementById('themeGrid');
+    themeGrid.innerHTML = '';
+    THEMES.forEach(t => {
+      const unlocked = profile.level >= t.unlockLevel;
+      const card = document.createElement('div');
+      card.className = `reward-card ${unlocked ? '' : 'locked'} ${profile.theme === t.id ? 'selected' : ''}`;
+      card.innerHTML = `
+        <div class="reward-swatch" style="background:${t.swatch}"></div>
+        <div class="reward-name">${t.name}</div>
+        <div class="reward-meta">${unlocked ? (profile.theme === t.id ? '✓ Actif' : 'Débloqué') : `🔒 Niv. ${t.unlockLevel}`}</div>
+      `;
+      if (unlocked) {
+        card.addEventListener('click', () => {
+          profile.theme = t.id;
+          saveProfile();
+          applyCosmetics();
+          renderRewardsModal();
+        });
+      }
+      themeGrid.appendChild(card);
+    });
+
+    const backGrid = document.getElementById('backGrid');
+    backGrid.innerHTML = '';
+    CARD_BACKS.forEach(b => {
+      const unlocked = profile.level >= b.unlockLevel;
+      const card = document.createElement('div');
+      card.className = `reward-card ${unlocked ? '' : 'locked'} ${profile.cardBack === b.id ? 'selected' : ''}`;
+      card.innerHTML = `
+        <div class="reward-swatch" style="background:${b.swatch}"></div>
+        <div class="reward-name">${b.name}</div>
+        <div class="reward-meta">${unlocked ? (profile.cardBack === b.id ? '✓ Actif' : 'Débloqué') : `🔒 Niv. ${b.unlockLevel}`}</div>
+      `;
+      if (unlocked) {
+        card.addEventListener('click', () => {
+          profile.cardBack = b.id;
+          saveProfile();
+          applyCosmetics();
+          renderRewardsModal();
+        });
+      }
+      backGrid.appendChild(card);
+    });
+  }
+
+  // ==================== ÉTAT DE LA PARTIE & SAUVEGARDE AUTO ====================
+
+  let mode = 'klondike';
+  let drawCount = 1;
+  let spiderSuits = 1;
+  let state = null;
+  let history = [];
+  let selected = null;
+  let timerId = null;
+  let seconds = 0;
+  let msgTimeout = null;
+  let victoryAnimId = null;
+  let autoFinishing = false;
+
+  let cardUid = 1;
+  function makeCard(suit, rank, faceUp = false) {
+    return { id: cardUid++, suit, rank, faceUp };
+  }
+
+  function saveSession() {
+    if (!state) return;
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        mode,
+        drawCount,
+        spiderSuits,
+        state,
+        seconds,
+        cardUid
+      }));
+    } catch {}
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (!data || !data.state || (data.mode !== 'klondike' && data.mode !== 'spider')) return false;
+      mode = data.mode;
+      drawCount = data.drawCount || 1;
+      spiderSuits = data.spiderSuits || 1;
+      state = data.state;
+      seconds = data.seconds || 0;
+      cardUid = Math.max(data.cardUid || 200, 200);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function cloneState(s) {
+    return JSON.parse(JSON.stringify(s));
+  }
+
+  function flashMsg(text) {
+    statusMsg.textContent = text;
+    clearTimeout(msgTimeout);
+    msgTimeout = setTimeout(() => { statusMsg.textContent = ''; }, 2600);
+  }
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function startTimer(reset = true) {
+    stopTimer();
+    if (reset) seconds = 0;
+    timeVal.textContent = formatTime(seconds);
+    timerId = setInterval(() => {
+      if (state && !state.won) {
+        seconds++;
+        timeVal.textContent = formatTime(seconds);
+        if (seconds % 5 === 0) saveSession();
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+  }
+
+  function pushUndo() {
+    history.push(cloneState(state));
+    if (history.length > 100) history.shift();
+    btnUndo.disabled = false;
+  }
+
+  function undo() {
+    if (!history.length || autoFinishing) return;
+    state = history.pop();
+    selected = null;
+    btnUndo.disabled = history.length === 0;
+    saveSession();
+    render();
+  }
+
+  // ==================== INITIALISATION DES PARTIES ====================
+
+  let forcedMobile = null; // null = auto (<= 700px), true/false = manuel
+  function isMobileLayout() {
+    if (forcedMobile !== null) return forcedMobile;
+    return window.innerWidth <= 700;
+  }
+
+  function applyLayoutMode() {
+    const mobile = isMobileLayout();
+    document.body.classList.toggle('mobile-mode', mobile);
+    document.body.dataset.mode = mode;
+    btnMobileToggle.classList.toggle('active', mobile);
+    btnMobileToggle.textContent = mobile ? '🖥️ Bureau' : '📱 Mobile';
+    btnModeSpider.textContent = mobile ? 'Spider' : 'Spider Solitaire';
+    btnNew.textContent = mobile ? 'Nouveau' : 'Nouvelle partie';
+    btnUndo.textContent = mobile ? '↶ Annuler' : 'Annuler (Ctrl+Z)';
+    btnHint.textContent = mobile ? '💡 Indice' : 'Indice (H)';
+    btnRewards.textContent = mobile ? '🎁 Thèmes' : '🎁 Thèmes & Niveaux';
+  }
+
+  function syncModeUI() {
+    btnModeKlondike.classList.toggle('active', mode === 'klondike');
+    btnModeSpider.classList.toggle('active', mode === 'spider');
+    optKlondike.style.display = mode === 'klondike' ? 'flex' : 'none';
+    optSpider.style.display = mode === 'spider' ? 'flex' : 'none';
+    selectDraw.value = String(drawCount);
+    selectSuits.value = String(spiderSuits);
+    windowTitle.textContent = mode === 'klondike' ? 'Solitaire' : 'Spider Solitaire';
+    titleIcon.textContent = mode === 'klondike' ? '♥' : '♠';
+    titleIcon.style.color = mode === 'klondike' ? '#c00' : '#000';
+    statusHelp.textContent = mode === 'klondike'
+      ? 'Glissez ou cliquez. Double-clic pour envoyer vers les piles de couleur.'
+      : 'Formez des suites Roi → As de même couleur. Cliquez en bas à droite pour distribuer.';
+    applyLayoutMode();
+  }
+
+  function newGame() {
+    stopVictory();
+    autoFinishing = false;
+    selected = null;
+    history = [];
+    btnUndo.disabled = true;
+    statusMsg.textContent = '';
+
+    if (mode === 'klondike') {
+      initKlondike();
+    } else {
+      initSpider();
+    }
+    startTimer(true);
+    saveSession();
+    render();
+  }
+
+  function initKlondike() {
+    const deck = [];
+    for (const s of SUITS) {
+      for (let r = 1; r <= 13; r++) deck.push(makeCard(s, r, false));
+    }
+    shuffle(deck);
+
+    const tableau = Array.from({ length: 7 }, () => []);
+    for (let c = 0; c < 7; c++) {
+      for (let i = 0; i <= c; i++) {
+        const card = deck.pop();
+        card.faceUp = (i === c);
+        tableau[c].push(card);
+      }
+    }
+
+    state = {
+      stock: deck,
+      waste: [],
+      foundations: [[], [], [], []],
+      tableau,
+      score: 0,
+      moves: 0,
+      maxFoundationXp: 0,
+      won: false
+    };
+  }
+
+  function initSpider() {
+    const suitsPool = spiderSuits === 1
+      ? ['♠', '♠', '♠', '♠', '♠', '♠', '♠', '♠']
+      : spiderSuits === 2
+        ? ['♠', '♠', '♠', '♠', '♥', '♥', '♥', '♥']
+        : ['♠', '♠', '♥', '♥', '♦', '♦', '♣', '♣'];
+
+    const deck = [];
+    for (const s of suitsPool) {
+      for (let r = 1; r <= 13; r++) deck.push(makeCard(s, r, false));
+    }
+    shuffle(deck);
+
+    const tableau = Array.from({ length: 10 }, () => []);
+    for (let c = 0; c < 10; c++) {
+      const count = c < 4 ? 6 : 5;
+      for (let i = 0; i < count; i++) {
+        const card = deck.pop();
+        card.faceUp = (i === count - 1);
+        tableau[c].push(card);
+      }
+    }
+
+    const stockDeals = [];
+    for (let d = 0; d < 5; d++) stockDeals.push(deck.splice(0, 10));
+
+    state = {
+      tableau,
+      stockDeals,
+      completed: [],
+      score: 500,
+      moves: 0,
+      maxCompletedXp: 0,
+      won: false
+    };
+  }
+
+  // ==================== RÈGLES KLONDIKE ====================
+
+  function klondikeCanPlaceTableau(card, targetCol) {
+    const pile = state.tableau[targetCol];
+    if (pile.length === 0) return card.rank === 13;
+    const top = pile[pile.length - 1];
+    return top.faceUp && isRed(card.suit) !== isRed(top.suit) && card.rank === top.rank - 1;
+  }
+
+  function klondikeCanPlaceFoundation(card, fIdx) {
+    const pile = state.foundations[fIdx];
+    if (pile.length === 0) return card.rank === 1;
+    const top = pile[pile.length - 1];
+    return top.suit === card.suit && card.rank === top.rank + 1;
+  }
+
+  function klondikeDrawStock() {
+    if (state.won) return;
+    if (state.stock.length === 0 && state.waste.length === 0) return;
+
+    pushUndo();
+    selected = null;
+
+    if (state.stock.length > 0) {
+      const n = Math.min(drawCount, state.stock.length);
+      for (let i = 0; i < n; i++) {
+        const c = state.stock.pop();
+        c.faceUp = true;
+        state.waste.push(c);
+      }
+    } else {
+      while (state.waste.length > 0) {
+        const c = state.waste.pop();
+        c.faceUp = false;
+        state.stock.push(c);
+      }
+      if (drawCount === 1) state.score = Math.max(0, state.score - 100);
+    }
+    state.moves++;
+    saveSession();
+    render();
+  }
+
+  function klondikeMove(from, to) {
+    let moving = [];
+    if (from.zone === 'waste') {
+      if (!state.waste.length) return false;
+      moving = [state.waste[state.waste.length - 1]];
+    } else if (from.zone === 'foundation') {
+      const f = state.foundations[from.col];
+      if (!f.length) return false;
+      moving = [f[f.length - 1]];
+    } else if (from.zone === 'tableau') {
+      const pile = state.tableau[from.col];
+      if (from.index < 0 || from.index >= pile.length || !pile[from.index].faceUp) return false;
+      moving = pile.slice(from.index);
+    } else {
+      return false;
+    }
+
+    if (to.zone === 'foundation') {
+      if (moving.length !== 1) return false;
+      if (!klondikeCanPlaceFoundation(moving[0], to.col)) return false;
+    } else if (to.zone === 'tableau') {
+      if (from.zone === 'tableau' && from.col === to.col) return false;
+      if (!klondikeCanPlaceTableau(moving[0], to.col)) return false;
+    } else {
+      return false;
+    }
+
+    pushUndo();
+
+    if (from.zone === 'waste') {
+      state.waste.pop();
+    } else if (from.zone === 'foundation') {
+      state.foundations[from.col].pop();
+    } else if (from.zone === 'tableau') {
+      state.tableau[from.col].splice(from.index);
+      const src = state.tableau[from.col];
+      if (src.length > 0 && !src[src.length - 1].faceUp) {
+        src[src.length - 1].faceUp = true;
+        state.score += 5;
+      }
+    }
+
+    if (to.zone === 'foundation') {
+      state.foundations[to.col].push(moving[0]);
+      if (from.zone === 'waste' || from.zone === 'tableau') state.score += 10;
+      const totalF = state.foundations.reduce((sum, f) => sum + f.length, 0);
+      if (totalF > (state.maxFoundationXp || 0)) {
+        state.maxFoundationXp = totalF;
+        if (!autoFinishing) addXp(4);
+      }
+    } else if (to.zone === 'tableau') {
+      state.tableau[to.col].push(...moving);
+      if (from.zone === 'waste') state.score += 5;
+      if (from.zone === 'foundation') state.score = Math.max(0, state.score - 15);
+    }
+
+    state.moves++;
+    selected = null;
+    checkWin();
+    saveSession();
+    render();
+    return true;
+  }
+
+  function klondikeTryAutoFoundation(from) {
+    let card = null;
+    if (from.zone === 'waste' && state.waste.length) {
+      card = state.waste[state.waste.length - 1];
+    } else if (from.zone === 'tableau') {
+      const p = state.tableau[from.col];
+      if (from.index === p.length - 1 && p[from.index].faceUp) card = p[from.index];
+    }
+    if (!card) return false;
+
+    for (let f = 0; f < 4; f++) {
+      if (klondikeCanPlaceFoundation(card, f)) {
+        return klondikeMove(from, { zone: 'foundation', col: f });
+      }
+    }
+    return false;
+  }
+
+  function klondikeCanAutoFinish() {
+    if (mode !== 'klondike' || state.won) return false;
+    if (state.stock.length > 0 || state.waste.length > 0) return false;
+    return state.tableau.every(col => col.every(c => c.faceUp));
+  }
+
+  function runAutoFinish() {
+    if (!klondikeCanAutoFinish() || autoFinishing) return;
+    autoFinishing = true;
+    const step = () => {
+      if (state.won) {
+        autoFinishing = false;
+        return;
+      }
+      let moved = false;
+      for (let c = 0; c < 7; c++) {
+        const p = state.tableau[c];
+        if (!p.length) continue;
+        if (klondikeTryAutoFoundation({ zone: 'tableau', col: c, index: p.length - 1 })) {
+          moved = true;
+          break;
+        }
+      }
+      if (moved && !state.won) {
+        setTimeout(step, 65);
+      } else {
+        autoFinishing = false;
+      }
+    };
+    step();
+  }
+
+  // ==================== RÈGLES SPIDER SOLITAIRE ====================
+
+  function spiderIsMovableStack(col, index) {
+    const pile = state.tableau[col];
+    if (index < 0 || index >= pile.length || !pile[index].faceUp) return false;
+    for (let i = index; i < pile.length - 1; i++) {
+      const a = pile[i];
+      const b = pile[i + 1];
+      if (!b.faceUp || a.suit !== b.suit || a.rank !== b.rank + 1) return false;
+    }
+    return true;
+  }
+
+  function spiderCanPlace(card, targetCol) {
+    const pile = state.tableau[targetCol];
+    if (pile.length === 0) return true;
+    const top = pile[pile.length - 1];
+    return top.faceUp && card.rank === top.rank - 1;
+  }
+
+  function spiderCheckCompleteRuns() {
+    for (let c = 0; c < 10; c++) {
+      const pile = state.tableau[c];
+      if (pile.length < 13) continue;
+      const start = pile.length - 13;
+      const suit = pile[start].suit;
+      let ok = true;
+      for (let i = 0; i < 13; i++) {
+        const card = pile[start + i];
+        if (!card.faceUp || card.suit !== suit || card.rank !== 13 - i) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) {
+        pile.splice(start, 13);
+        state.completed.push(suit);
+        state.score += 100;
+        if (pile.length > 0 && !pile[pile.length - 1].faceUp) {
+          pile[pile.length - 1].faceUp = true;
+        }
+        if (state.completed.length > (state.maxCompletedXp || 0)) {
+          state.maxCompletedXp = state.completed.length;
+          addXp(25, 'Suite complétée !');
+        }
+      }
+    }
+  }
+
+  function spiderMove(fromCol, fromIndex, toCol) {
+    if (fromCol === toCol) return false;
+    if (!spiderIsMovableStack(fromCol, fromIndex)) return false;
+    const moving = state.tableau[fromCol].slice(fromIndex);
+    if (!spiderCanPlace(moving[0], toCol)) return false;
+
+    pushUndo();
+    state.tableau[fromCol].splice(fromIndex);
+    const src = state.tableau[fromCol];
+    if (src.length > 0 && !src[src.length - 1].faceUp) {
+      src[src.length - 1].faceUp = true;
+    }
+    state.tableau[toCol].push(...moving);
+    state.moves++;
+    state.score = Math.max(0, state.score - 1);
+    selected = null;
+
+    spiderCheckCompleteRuns();
+    checkWin();
+    saveSession();
+    render();
+    return true;
+  }
+
+  function spiderDealRow() {
+    if (state.won || state.stockDeals.length === 0) return;
+    if (state.tableau.some(col => col.length === 0)) {
+      flashMsg('Impossible de distribuer tant qu\'une colonne est vide !');
+      return;
+    }
+
+    pushUndo();
+    selected = null;
+    const deal = state.stockDeals.pop();
+    for (let c = 0; c < 10; c++) {
+      const card = deal[c];
+      card.faceUp = true;
+      state.tableau[c].push(card);
+    }
+    state.moves++;
+    spiderCheckCompleteRuns();
+    checkWin();
+    saveSession();
+    render();
+  }
+
+  // ==================== INDICE (HINT) ====================
+
+  function showHint() {
+    clearHints();
+    if (state.won) return;
+
+    if (mode === 'klondike') {
+      if (state.waste.length) {
+        const top = state.waste[state.waste.length - 1];
+        for (let f = 0; f < 4; f++) {
+          if (klondikeCanPlaceFoundation(top, f)) {
+            highlightHint('.waste-top', `.foundation-col-${f}`);
+            return;
+          }
+        }
+      }
+      for (let c = 0; c < 7; c++) {
+        const p = state.tableau[c];
+        if (!p.length) continue;
+        const top = p[p.length - 1];
+        for (let f = 0; f < 4; f++) {
+          if (klondikeCanPlaceFoundation(top, f)) {
+            highlightHint(`[data-card-id="${top.id}"]`, `.foundation-col-${f}`);
+            return;
+          }
+        }
+      }
+      if (state.waste.length) {
+        const top = state.waste[state.waste.length - 1];
+        for (let c = 0; c < 7; c++) {
+          if (klondikeCanPlaceTableau(top, c)) {
+            highlightHint('.waste-top', `.tableau-col-${c}`);
+            return;
+          }
+        }
+      }
+      for (let c = 0; c < 7; c++) {
+        const p = state.tableau[c];
+        const firstUp = p.findIndex(x => x.faceUp);
+        if (firstUp === -1) continue;
+        const card = p[firstUp];
+        for (let t = 0; t < 7; t++) {
+          if (t === c) continue;
+          if (card.rank === 13 && firstUp === 0 && state.tableau[t].length === 0) continue;
+          if (klondikeCanPlaceTableau(card, t)) {
+            highlightHint(`[data-card-id="${card.id}"]`, `.tableau-col-${t}`);
+            return;
+          }
+        }
+      }
+      if (state.stock.length || state.waste.length) {
+        highlightHint('.stock-slot', null);
+        return;
+      }
+      flashMsg('Aucun coup évident trouvé.');
+    } else {
+      let fallback = null;
+      for (let c = 0; c < 10; c++) {
+        const p = state.tableau[c];
+        if (!p.length) continue;
+        let start = p.length - 1;
+        while (start > 0 && p[start - 1].faceUp && p[start - 1].suit === p[start].suit && p[start - 1].rank === p[start].rank + 1) {
+          start--;
+        }
+        const card = p[start];
+        for (let t = 0; t < 10; t++) {
+          if (t === c) continue;
+          const tp = state.tableau[t];
+          if (!spiderCanPlace(card, t)) continue;
+          if (tp.length === 0 && start === 0) continue;
+          if (tp.length > 0 && tp[tp.length - 1].suit === card.suit) {
+            highlightHint(`[data-card-id="${card.id}"]`, `.tableau-col-${t}`);
+            return;
+          }
+          if (!fallback && tp.length > 0) fallback = [card.id, t];
+        }
+      }
+      if (fallback) {
+        highlightHint(`[data-card-id="${fallback[0]}"]`, `.tableau-col-${fallback[1]}`);
+        return;
+      }
+      if (state.stockDeals.length > 0) {
+        highlightHint('.spider-stock-top', null);
+        return;
+      }
+      flashMsg('Aucun coup trouvé.');
+    }
+  }
+
+  function clearHints() {
+    document.querySelectorAll('.hint-glow').forEach(el => el.classList.remove('hint-glow'));
+  }
+
+  function highlightHint(srcSel, dstSel) {
+    const s = srcSel ? document.querySelector(srcSel) : null;
+    const d = dstSel ? document.querySelector(dstSel) : null;
+    if (s) s.classList.add('hint-glow');
+    if (d) d.classList.add('hint-glow');
+    setTimeout(clearHints, 1600);
+  }
+
+  // ==================== VICTOIRE & FEU D'ARTIFICE WINDOWS XP ====================
+
+  function checkWin() {
+    if (state.won) return;
+    let isWon = false;
+    if (mode === 'klondike') {
+      isWon = state.foundations.reduce((sum, f) => sum + f.length, 0) === 52;
+    } else {
+      isWon = state.completed.length === 8;
+    }
+
+    if (isWon) {
+      state.won = true;
+      stopTimer();
+
+      let winXp = 120;
+      if (mode === 'klondike') {
+        profile.klondikeWins++;
+        winXp = drawCount === 3 ? 180 : 120;
+      } else {
+        profile.spiderWins++;
+        winXp = spiderSuits === 4 ? 350 : spiderSuits === 2 ? 220 : 140;
+      }
+      addXp(winXp);
+      saveSession();
+      startVictoryAnimation(winXp);
+    }
+  }
+
+  function startVictoryAnimation(winXp) {
+    victoryCanvas.width = window.innerWidth;
+    victoryCanvas.height = window.innerHeight;
+    victoryCanvas.style.display = 'block';
+    victoryBanner.style.display = 'block';
+    victoryTitle.textContent = mode === 'klondike'
+      ? 'Bravo ! Solitaire réussi !'
+      : 'Bravo ! Spider Solitaire réussi !';
+    victoryStats.textContent = `Score : ${state.score}  •  Coups : ${state.moves}  •  Temps : ${formatTime(seconds)}`;
+    victoryXp.textContent = `⭐ +${winXp} XP gagnés (Niveau ${profile.level})`;
+
+    const ctx = victoryCanvas.getContext('2d');
+    ctx.clearRect(0, 0, victoryCanvas.width, victoryCanvas.height);
+
+    // Feu d'artifice façon Windows XP
+    const colors = ['#ff3b30', '#ffcc00', '#34c759', '#00e5ff', '#ff2d92', '#ffffff', '#ff9500', '#a855f7'];
+    const rockets = [];
+    const sparks = [];
+    let tick = 0;
+
+    function launchRocket() {
+      rockets.push({
+        x: 80 + Math.random() * (victoryCanvas.width - 160),
+        y: victoryCanvas.height,
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: -(9.5 + Math.random() * 5),
+        targetY: 70 + Math.random() * (victoryCanvas.height * 0.42),
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    function explode(x, y, color) {
+      const count = 42 + Math.floor(Math.random() * 24);
+      const secondary = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 1.8 + Math.random() * 5.2;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          color: i % 3 === 0 ? secondary : color,
+          life: 48 + Math.random() * 34,
+          maxLife: 82,
+          size: 2 + Math.random() * 2
+        });
+      }
+    }
+
+    // Cartes rebondissantes en plus pour le Solitaire (Klondike)
+    const w = 78, h = 108;
+    let activeCard = null;
+    const cardQueue = [];
+    if (mode === 'klondike') {
+      for (let r = 13; r >= 1; r--) {
+        for (const s of SUITS) cardQueue.push({ rank: r, suit: s });
+      }
+    }
+
+    function spawnCard() {
+      if (mode !== 'klondike') return;
+      const c = cardQueue.shift() || { rank: Math.ceil(Math.random() * 13), suit: SUITS[Math.floor(Math.random() * 4)] };
+      activeCard = {
+        ...c,
+        x: Math.random() * (victoryCanvas.width - w),
+        y: 60 + Math.random() * 50,
+        vx: (Math.random() > 0.5 ? 1 : -1) * (3.2 + Math.random() * 4),
+        vy: -(2 + Math.random() * 4)
+      };
+    }
+
+    function drawCard(c) {
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(c.x, c.y, w, h, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isRed(c.suit) ? '#d40000' : '#111111';
+      ctx.font = 'bold 15px Tahoma';
+      ctx.fillText(RANKS[c.rank], c.x + 6, c.y + 18);
+      ctx.font = '14px Tahoma';
+      ctx.fillText(c.suit, c.x + 6, c.y + 33);
+      ctx.font = '34px Tahoma';
+      ctx.fillText(c.suit, c.x + 25, c.y + 68);
+    }
+
+    if (mode === 'klondike') spawnCard();
+    launchRocket();
+    launchRocket();
+
+    function frame() {
+      tick++;
+
+      // Voile semi-transparent pour l'effet traînée des feux d'artifice
+      if (mode === 'spider') {
+        ctx.fillStyle = 'rgba(0, 35, 0, 0.18)';
+        ctx.fillRect(0, 0, victoryCanvas.width, victoryCanvas.height);
+      } else {
+        // Pour Klondike : on laisse les traînées de cartes, mais on estompe doucement les étincelles
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.03)';
+        ctx.fillRect(0, 0, victoryCanvas.width, victoryCanvas.height);
+      }
+
+      // Lancer régulièrement des fusées
+      if (tick % (mode === 'spider' ? 22 : 34) === 0) {
+        launchRocket();
+      }
+
+      // Mise à jour des fusées
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.12;
+
+        ctx.fillStyle = '#fff9c4';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= 0) {
+          explode(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Mise à jour des étincelles
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.09;
+        s.vx *= 0.985;
+        s.life--;
+
+        ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        if (s.life <= 0) sparks.splice(i, 1);
+      }
+
+      // Cartes rebondissantes (Solitaire)
+      if (activeCard) {
+        activeCard.x += activeCard.vx;
+        activeCard.y += activeCard.vy;
+        activeCard.vy += 0.45;
+        if (activeCard.y + h > victoryCanvas.height) {
+          activeCard.y = victoryCanvas.height - h;
+          activeCard.vy = -activeCard.vy * 0.82;
+        }
+        drawCard(activeCard);
+        if (activeCard.x < -w || activeCard.x > victoryCanvas.width + w) {
+          spawnCard();
+        }
+      }
+
+      victoryAnimId = requestAnimationFrame(frame);
+    }
+
+    victoryAnimId = requestAnimationFrame(frame);
+  }
+
+  function stopVictory() {
+    if (victoryAnimId) cancelAnimationFrame(victoryAnimId);
+    victoryAnimId = null;
+    victoryCanvas.style.display = 'none';
+    victoryBanner.style.display = 'none';
+  }
+
+  // ==================== RENDU DES CARTES ====================
+
+  function createCardEl(card, extraClass = '') {
+    const el = document.createElement('div');
+    el.dataset.cardId = card.id;
+    if (!card.faceUp) {
+      el.className = `card face-down ${extraClass}`.trim();
+      return el;
+    }
+
+    const colorClass = isRed(card.suit) ? 'red' : 'black';
+    const isCourt = card.rank >= 11;
+    el.className = `card ${colorClass} ${isCourt ? 'court' : ''} ${extraClass}`.trim();
+
+    const rLabel = RANKS[card.rank];
+    el.innerHTML = `
+      <div class="card-corner tl">
+        <span>${rLabel}</span>
+        <span class="suit-sm">${card.suit}</span>
+      </div>
+      <div class="card-center">
+        ${isCourt ? `<span class="court-label">${rLabel}</span>` : ''}
+        <span>${card.suit}</span>
+      </div>
+      <div class="card-corner br">
+        <span>${rLabel}</span>
+        <span class="suit-sm">${card.suit}</span>
+      </div>
+    `;
+    return el;
+  }
+
+  function render() {
+    scoreVal.textContent = state.score;
+    movesVal.textContent = state.moves;
+    btnAutoFinish.style.display = klondikeCanAutoFinish() ? 'inline-block' : 'none';
+
+    boardEl.className = `board ${mode}`;
+    boardEl.innerHTML = '';
+
+    if (mode === 'klondike') {
+      statusExtra.textContent = '';
+      renderKlondike();
+    } else {
+      statusExtra.textContent = `Suites : ${state.completed.length}/8`;
+      renderSpider();
+    }
+  }
+
+  function renderKlondike() {
+    const topRow = document.createElement('div');
+    topRow.className = 'top-row';
+
+    const left = document.createElement('div');
+    left.className = 'stock-waste';
+
+    const stockSlot = document.createElement('div');
+    stockSlot.className = 'slot stock-slot';
+    stockSlot.title = 'Cliquer pour piocher';
+    stockSlot.addEventListener('click', klondikeDrawStock);
+    if (state.stock.length > 0) {
+      stockSlot.appendChild(createCardEl(state.stock[state.stock.length - 1], 'clickable'));
+    }
+    left.appendChild(stockSlot);
+
+    const mobile = isMobileLayout();
+    const wasteStep = mobile ? 11 : 18;
+    const wasteSlot = document.createElement('div');
+    wasteSlot.className = 'pile';
+    const visibleCount = drawCount === 3 ? Math.min(3, state.waste.length) : Math.min(1, state.waste.length);
+    const startIdx = state.waste.length - visibleCount;
+    for (let i = startIdx; i < state.waste.length; i++) {
+      const isTop = (i === state.waste.length - 1);
+      const card = state.waste[i];
+      const el = createCardEl(card, isTop ? 'waste-top' : '');
+      el.style.left = `${(i - startIdx) * wasteStep}px`;
+      el.style.zIndex = i + 1;
+      if (isTop) {
+        if (selected && selected.zone === 'waste') el.classList.add('selected');
+        attachDraggable(el, { zone: 'waste', col: 0, index: i }, [card]);
+        el.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          klondikeTryAutoFoundation({ zone: 'waste', col: 0, index: i });
+        });
+      }
+      wasteSlot.appendChild(el);
+    }
+    left.appendChild(wasteSlot);
+    topRow.appendChild(left);
+
+    const foundWrap = document.createElement('div');
+    foundWrap.className = 'foundations';
+    for (let f = 0; f < 4; f++) {
+      const slot = document.createElement('div');
+      slot.className = `slot foundation-slot foundation-col-${f}`;
+      slot.dataset.suit = SUITS[f];
+      slot.dataset.dropZone = 'foundation';
+      slot.dataset.dropCol = f;
+
+      slot.addEventListener('click', () => {
+        if (selected) klondikeMove(selected, { zone: 'foundation', col: f });
+      });
+
+      const pile = state.foundations[f];
+      if (pile.length > 0) {
+        const top = pile[pile.length - 1];
+        const el = createCardEl(top);
+        if (selected && selected.zone === 'foundation' && selected.col === f) el.classList.add('selected');
+        attachDraggable(el, { zone: 'foundation', col: f, index: pile.length - 1 }, [top]);
+        slot.appendChild(el);
+      }
+      foundWrap.appendChild(slot);
+    }
+    topRow.appendChild(foundWrap);
+    boardEl.appendChild(topRow);
+
+    const tab = document.createElement('div');
+    tab.className = 'tableau';
+    for (let c = 0; c < 7; c++) {
+      const colEl = document.createElement('div');
+      colEl.className = `pile tableau-col-${c}`;
+      colEl.dataset.dropZone = 'tableau';
+      colEl.dataset.dropCol = c;
+
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'pile-empty-box';
+      emptyBox.addEventListener('click', () => {
+        if (selected) klondikeMove(selected, { zone: 'tableau', col: c });
+      });
+      colEl.appendChild(emptyBox);
+
+      const pile = state.tableau[c];
+      const upStep = mobile ? 19 : 24;
+      const downStep = mobile ? 7 : 9;
+      let y = 0;
+      pile.forEach((card, idx) => {
+        const el = createCardEl(card);
+        el.style.top = `${y}px`;
+        el.style.zIndex = idx + 1;
+        y += card.faceUp ? upStep : downStep;
+
+        if (card.faceUp) {
+          if (selected && selected.zone === 'tableau' && selected.col === c && idx >= selected.index) {
+            el.classList.add('selected');
+          }
+          attachDraggable(el, { zone: 'tableau', col: c, index: idx }, pile.slice(idx));
+          if (idx === pile.length - 1) {
+            el.addEventListener('dblclick', (e) => {
+              e.stopPropagation();
+              klondikeTryAutoFoundation({ zone: 'tableau', col: c, index: idx });
+            });
+          }
+        }
+        colEl.appendChild(el);
+      });
+      colEl.style.height = `${Math.max(112, y + 110)}px`;
+      tab.appendChild(colEl);
+    }
+    boardEl.appendChild(tab);
+  }
+
+  function renderSpider() {
+    const tab = document.createElement('div');
+    tab.className = 'tableau';
+
+    for (let c = 0; c < 10; c++) {
+      const colEl = document.createElement('div');
+      colEl.className = `pile tableau-col-${c}`;
+      colEl.dataset.dropZone = 'tableau';
+      colEl.dataset.dropCol = c;
+
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'pile-empty-box';
+      emptyBox.addEventListener('click', () => {
+        if (selected) spiderMove(selected.col, selected.index, c);
+      });
+      colEl.appendChild(emptyBox);
+
+      const pile = state.tableau[c];
+      const mobile = isMobileLayout();
+      const upStep = mobile ? (pile.length > 12 ? 14 : 17) : (pile.length > 14 ? 17 : 22);
+      const downStep = mobile ? 5 : (pile.length > 14 ? 6 : 8);
+      let y = 0;
+
+      pile.forEach((card, idx) => {
+        const el = createCardEl(card);
+        el.style.top = `${y}px`;
+        el.style.zIndex = idx + 1;
+        y += card.faceUp ? upStep : downStep;
+
+        if (card.faceUp) {
+          const movable = spiderIsMovableStack(c, idx);
+          if (selected && selected.zone === 'tableau' && selected.col === c && idx >= selected.index) {
+            el.classList.add('selected');
+          }
+          if (movable) {
+            attachDraggable(el, { zone: 'tableau', col: c, index: idx }, pile.slice(idx));
+          } else {
+            el.style.cursor = 'default';
+            el.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (selected && selected.col !== c) spiderMove(selected.col, selected.index, c);
+            });
+          }
+        }
+        colEl.appendChild(el);
+      });
+      colEl.style.height = `${Math.max(112, y + 110)}px`;
+      tab.appendChild(colEl);
+    }
+    boardEl.appendChild(tab);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'spider-bottom';
+
+    const mobile = isMobileLayout();
+    const comp = document.createElement('div');
+    comp.className = 'spider-completed';
+    state.completed.forEach((suit, idx) => {
+      const king = createCardEl({ id: -idx - 1, suit, rank: 13, faceUp: true });
+      king.style.left = `${idx * (mobile ? 10 : 18)}px`;
+      king.style.cursor = 'default';
+      comp.appendChild(king);
+    });
+    bottom.appendChild(comp);
+
+    const dealStep = mobile ? 9 : 14;
+    const baseW = mobile ? 38 : 78;
+    const stockArea = document.createElement('div');
+    stockArea.className = 'spider-stock-area';
+    stockArea.style.width = `${baseW + Math.max(0, state.stockDeals.length - 1) * dealStep}px`;
+    state.stockDeals.forEach((_, idx) => {
+      const isTop = idx === state.stockDeals.length - 1;
+      const back = createCardEl({ id: -100 - idx, suit: '♠', rank: 1, faceUp: false }, isTop ? 'clickable spider-stock-top' : 'clickable');
+      back.style.left = `${idx * dealStep}px`;
+      back.title = `Distribuer 10 cartes (${state.stockDeals.length} donnes restantes)`;
+      back.addEventListener('click', spiderDealRow);
+      stockArea.appendChild(back);
+    });
+    bottom.appendChild(stockArea);
+    boardEl.appendChild(bottom);
+  }
+
+  // ==================== GLISSER-DÉPOSER + CLIC ====================
+
+  let dragState = null;
+
+  function attachDraggable(el, source, cards) {
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || state.won || autoFinishing) return;
+      e.stopPropagation();
+
+      const rect = el.getBoundingClientRect();
+      dragState = {
+        source,
+        cards,
+        startX: e.clientX,
+        startY: e.clientY,
+        offsetX: e.clientX - rect.left,
+        offsetY: e.clientY - rect.top + (e.pointerType === 'touch' ? 26 : 0),
+        dragging: false,
+        hiddenEls: []
+      };
+
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+    });
+  }
+
+  function onPointerMove(e) {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+
+    if (!dragState.dragging && Math.hypot(dx, dy) > 5) {
+      dragState.dragging = true;
+      selected = null;
+      document.querySelectorAll('.card.selected').forEach(x => x.classList.remove('selected'));
+
+      dragState.cards.forEach(c => {
+        const orig = boardEl.querySelector(`[data-card-id="${c.id}"]`);
+        if (orig) {
+          orig.style.visibility = 'hidden';
+          dragState.hiddenEls.push(orig);
+        }
+      });
+
+      dragLayer.innerHTML = '';
+      dragState.cards.forEach((c, idx) => {
+        const clone = createCardEl(c);
+        clone.style.top = `${idx * 22}px`;
+        clone.style.left = '0px';
+        dragLayer.appendChild(clone);
+      });
+    }
+
+    if (dragState.dragging) {
+      dragLayer.style.transform = `translate(${e.clientX - dragState.offsetX}px, ${e.clientY - dragState.offsetY}px)`;
+    }
+  }
+
+  function onPointerUp(e) {
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    if (!dragState) return;
+
+    const ds = dragState;
+    dragState = null;
+
+    if (!ds.dragging) {
+      handleCardClick(ds.source);
+      return;
+    }
+
+    dragLayer.innerHTML = '';
+    ds.hiddenEls.forEach(el => { el.style.visibility = ''; });
+
+    const target = findDropTarget(e.clientX, e.clientY, ds.source);
+    let moved = false;
+    if (target) {
+      if (mode === 'klondike') {
+        moved = klondikeMove(ds.source, target);
+      } else if (target.zone === 'tableau') {
+        moved = spiderMove(ds.source.col, ds.source.index, target.col);
+      }
+    }
+    if (!moved) render();
+  }
+
+  function findDropTarget(clientX, clientY, source) {
+    const els = document.elementsFromPoint(clientX, clientY);
+    for (const el of els) {
+      const zoneEl = el.closest('[data-drop-zone]');
+      if (zoneEl) {
+        const zone = zoneEl.dataset.dropZone;
+        const col = Number(zoneEl.dataset.dropCol);
+        if (source.zone === zone && source.col === col) continue;
+        return { zone, col };
+      }
+    }
+    return null;
+  }
+
+  function handleCardClick(source) {
+    if (!selected) {
+      selected = source;
+      render();
+      return;
+    }
+    if (selected.zone === source.zone && selected.col === source.col && selected.index === source.index) {
+      selected = null;
+      render();
+      return;
+    }
+
+    let moved = false;
+    if (mode === 'klondike') {
+      moved = klondikeMove(selected, { zone: source.zone, col: source.col });
+    } else if (source.zone === 'tableau') {
+      moved = spiderMove(selected.col, selected.index, source.col);
+    }
+    if (!moved) {
+      selected = source;
+      render();
+    }
+  }
+
+  // ==================== ÉVÉNEMENTS UI ====================
+
+  function switchMode(newMode) {
+    mode = newMode;
+    syncModeUI();
+    newGame();
+  }
+
+  btnModeKlondike.addEventListener('click', () => switchMode('klondike'));
+  btnModeSpider.addEventListener('click', () => switchMode('spider'));
+  btnNew.addEventListener('click', newGame);
+  btnUndo.addEventListener('click', undo);
+  btnHint.addEventListener('click', showHint);
+  btnAutoFinish.addEventListener('click', runAutoFinish);
+
+  selectDraw.addEventListener('change', () => {
+    drawCount = Number(selectDraw.value);
+    newGame();
+  });
+
+  selectSuits.addEventListener('change', () => {
+    spiderSuits = Number(selectSuits.value);
+    newGame();
+  });
+
+  // Modale Thèmes & Niveaux
+  function openRewards() {
+    renderRewardsModal();
+    rewardsModal.classList.add('open');
+  }
+  btnRewards.addEventListener('click', openRewards);
+  levelPill.addEventListener('click', openRewards);
+  btnMobileToggle.addEventListener('click', () => {
+    forcedMobile = !isMobileLayout();
+    applyLayoutMode();
+    render();
+  });
+  window.addEventListener('resize', () => {
+    if (forcedMobile === null) {
+      applyLayoutMode();
+      render();
+    }
+  });
+  document.getElementById('btnCloseRewards').addEventListener('click', () => rewardsModal.classList.remove('open'));
+  rewardsModal.addEventListener('click', (e) => {
+    if (e.target === rewardsModal) rewardsModal.classList.remove('open');
+  });
+
+  document.getElementById('btnResetProgress').addEventListener('click', () => {
+    if (confirm('Réinitialiser votre niveau, vos victoires et vos thèmes débloqués ?')) {
+      profile = defaultProfile();
+      saveProfile();
+      applyCosmetics();
+      updateProfileUI();
+      renderRewardsModal();
+    }
+  });
+
+  // Modale Cadeau débloqué
+  btnApplyGift.addEventListener('click', () => {
+    if (pendingGift) {
+      if (pendingGift.type === 'theme') profile.theme = pendingGift.item.id;
+      else profile.cardBack = pendingGift.item.id;
+      saveProfile();
+      applyCosmetics();
+    }
+    giftModal.classList.remove('open');
+  });
+  document.getElementById('btnCloseGift').addEventListener('click', () => giftModal.classList.remove('open'));
+
+  // Victoire
+  document.getElementById('btnVictoryNew').addEventListener('click', newGame);
+  document.getElementById('btnVictoryClose').addEventListener('click', stopVictory);
+  victoryCanvas.addEventListener('click', stopVictory);
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      undo();
+    } else if (e.key.toLowerCase() === 'h') {
+      showHint();
+    } else if (e.key === 'Escape') {
+      rewardsModal.classList.remove('open');
+      giftModal.classList.remove('open');
+    }
+  });
+
+  document.getElementById('tableWrap').addEventListener('click', (e) => {
+    if (e.target.id === 'tableWrap' || e.target.id === 'board') {
+      if (selected) {
+        selected = null;
+        render();
+      }
+    }
+  });
+
+  window.addEventListener('beforeunload', saveSession);
+
+  // ==================== DÉMARRAGE ====================
+  applyCosmetics();
+  updateProfileUI();
+
+  if (loadSession() && !state.won) {
+    syncModeUI();
+    startTimer(false);
+    render();
+    flashMsg('Partie précédente restaurée.');
+  } else {
+    syncModeUI();
+    newGame();
+  }
+})();
+</script>
+</body>
+</html>
